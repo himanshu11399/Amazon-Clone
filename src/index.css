@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap'); */
+
+@layer base {
+  :root {
+    /* Amazon-inspired color palette */
+    --background: 0 0% 97%;
+    --foreground: 220 20% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 10%;
+
+    /* Deep navy primary */
+    --primary: 220 50% 15%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Light gray secondary */
+    --secondary: 220 10% 94%;
+    --secondary-foreground: 220 20% 10%;
+
+    --muted: 220 10% 92%;
+    --muted-foreground: 220 10% 40%;
+
+    /* Amazon orange accent */
+    --accent: 32 95% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 88%;
+    --input: 220 13% 88%;
+    --ring: 32 95% 50%;
+
+    --radius: 0.5rem;
+
+    /* Custom Amazon-style colors */
+    --amazon-orange: 32 95% 50%;
+    --amazon-orange-hover: 32 95% 45%;
+    --amazon-navy: 220 50% 15%;
+    --amazon-navy-light: 220 40% 25%;
+    --amazon-yellow: 45 100% 51%;
+    --amazon-green: 145 63% 42%;
+    --amazon-star: 45 93% 47%;
+    --amazon-deal: 0 72% 51%;
+    
+    /* Gradients */
+    --gradient-header: linear-gradient(180deg, hsl(220 50% 18%) 0%, hsl(220 50% 12%) 100%);
+    --gradient-cta: linear-gradient(180deg, hsl(45 100% 55%) 0%, hsl(40 95% 48%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(220 10% 98%) 100%);
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(220 20% 10% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(220 20% 10% / 0.1), 0 2px 4px -2px hsl(220 20% 10% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(220 20% 10% / 0.1), 0 4px 6px -4px hsl(220 20% 10% / 0.1);
+    --shadow-card: 0 2px 8px hsl(220 20% 10% / 0.08);
+    --shadow-hover: 0 8px 25px hsl(220 20% 10% / 0.15);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 220 10% 26%;
+    --sidebar-primary: 220 50% 15%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 10% 96%;
+    --sidebar-accent-foreground: 220 50% 15%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 32 95% 50%;
+  }
+
+  .dark {
+    --background: 220 20% 8%;
+    --foreground: 0 0% 95%;
+
+    --card: 220 20% 12%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 220 20% 12%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 32 95% 50%;
+    --primary-foreground: 220 20% 8%;
+
+    --secondary: 220 20% 18%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 220 20% 18%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 32 95% 50%;
+    --accent-foreground: 220 20% 8%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 20%;
+    --input: 220 20% 20%;
+    --ring: 32 95% 50%;
+
+    --sidebar-background: 220 20% 10%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 32 95% 50%;
+    --sidebar-primary-foreground: 220 20% 8%;
+    --sidebar-accent: 220 20% 15%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 220 20% 18%;
+    --sidebar-ring: 32 95% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  .amazon-btn {
+    @apply inline-flex items-center justify-center rounded-lg font-medium transition-all duration-200;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+  }
+
+  .amazon-btn-primary {
+    background: linear-gradient(180deg, hsl(45 100% 55%) 0%, hsl(40 95% 48%) 100%);
+    @apply text-foreground hover:brightness-95 active:brightness-90;
+    box-shadow: 0 1px 2px hsl(40 95% 30% / 0.3);
+  }
+
+  .amazon-btn-orange {
+    background: linear-gradient(180deg, hsl(32 95% 52%) 0%, hsl(28 95% 45%) 100%);
+    @apply text-white hover:brightness-95 active:brightness-90;
+  }
+
+  .amazon-card {
+    @apply bg-card rounded-lg border border-border;
+    box-shadow: var(--shadow-card);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+
+  .amazon-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+  }
+
+  .star-rating {
+    color: hsl(var(--amazon-star));
+  }
+
+  .deal-badge {
+    @apply bg-destructive text-destructive-foreground px-2 py-0.5 text-xs font-bold rounded;
+  }
+
+  .price-whole {
+    @apply text-2xl font-bold;
+  }
+
+  .price-fraction {
+    @apply text-sm align-super;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
